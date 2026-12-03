@@ -104,6 +104,18 @@
   .tarjetita .t{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:21px; line-height:1.2; color:var(--texto); }
   .tarjetita .s{ font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--terracota); margin-top:10px; border-bottom:1px solid var(--oro); display:inline-block; padding-bottom:2px; }
 
+
+  /* regalo */
+  .regalo-frase{ font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:25px; line-height:1.25; color:var(--texto); margin-top:18px; }
+  .regalo-sub{ font-size:14px; line-height:1.7; color:var(--texto-suave); margin-top:14px; }
+  .datos{ margin-top:20px; padding:6px 14px; background:rgba(252,247,240,.75); border:1px solid var(--oro); box-shadow:inset 0 0 0 3px rgba(252,247,240,.75), inset 0 0 0 4px rgba(201,162,77,.4); text-align:left; }
+  .datos .fila-d{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 0; border-top:1px solid rgba(201,162,77,.35); }
+  .datos .fila-d:first-child{ border-top:none; }
+  .datos .k{ font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:var(--terracota); }
+  .datos .v{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:19px; color:var(--texto); margin-top:2px; word-break:break-all; }
+  .datos .v.pend{ font-style:italic; font-weight:500; color:var(--texto-suave); opacity:.75; }
+  .copiar{ flex:none; background:none; border:none; border-bottom:1px solid var(--oro); padding:0 0 2px; font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:.18em; text-transform:uppercase; font-weight:600; color:var(--terracota); cursor:pointer; }
+
   /* fotos en arco */
   .galeria{ max-width:340px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:22px 18px; position:relative; z-index:1; }
   .foto{ position:relative; background:linear-gradient(180deg,#EBDDCB,#E0CDB7); aspect-ratio:4/5; border-radius:400px 400px 4px 4px; box-shadow:0 14px 28px rgba(120,86,56,.18); }
@@ -284,6 +296,24 @@
         <div class="t">Avisanos si tenés alguna restricción alimentaria</div>
         <div class="s">Avisar</div>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- REGALO -->
+<section class="bloque reveal">
+  <div class="marco">
+    <div class="fondo"></div><i class="l1"></i><i class="l2"></i><i class="l3"></i>
+    <svg class="deco tl" viewBox="-30 -40 330 300"><use href="#cluster" x="-30" y="-40" width="330" height="300"/></svg><svg class="deco br" viewBox="-30 -40 330 300"><use href="#cluster" x="-30" y="-40" width="330" height="300"/></svg><svg class="brillo" style="right:-8px;top:-6px" viewBox="-100 -80 220 140"><use href="#brillo1" x="-100" y="-80" width="220" height="140"/></svg>
+    <div class="cont ">
+      <div class="titulo">Regalo</div>
+      <p class="regalo-frase">Tu presencia es el mejor regalo.</p>
+      <p class="regalo-sub">Si de todas formas querés tener un detalle con nosotros, te dejamos nuestros datos bancarios.</p>
+      <div class="datos">
+        <div class="fila-d"><div><div class="k">Titular</div><div class="v pend">A completar</div></div></div>
+        <div class="fila-d"><div><div class="k">CBU</div><div class="v pend">A completar</div></div></div>
+        <div class="fila-d"><div><div class="k">Alias</div><div class="v pend">A completar</div></div></div>
+      </div>
     </div>
   </div>
 </section>
