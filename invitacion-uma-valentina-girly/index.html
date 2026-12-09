@@ -1,18 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MILAR — Invitación Digital · Uma Valentina</title><meta name="theme-color" content="#FBF1F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
-<style>:root{--bg:#FBF1F0;--ink:#5A3F48;--muted:#8E727B;--acc:#D8A6B3;--acc2:#B87588;--line:rgba(184,117,136,.30);--card:rgba(255,255,255,.7);--field:#fff;--btn:#C98A9B;--btn-ink:#fff;--shadow:0 10px 26px rgba(201,138,155,.30);--r:22px;--serif:'Cormorant Garamond',serif;--sans:'Montserrat',sans-serif;--title:'Parisienne','Cormorant Garamond',cursive;--b1:#fff;--b2:#EBC4CD;--b3:#B87588;--bl:rgba(150,80,100,.35);--bglow:rgba(232,185,197,.7)}
-body{background:radial-gradient(ellipse at 50% 0%,#F8DDE2,transparent 60%),linear-gradient(180deg,#FBF1F0,#FFF8F3 50%,#FBF1F0)}
-.portada-title{font-style:normal;font-weight:400;font-size:clamp(64px,17vw,100px);color:var(--acc2)}
-.portada-title span{font-size:.7em;color:#A5586E}
-.arco{position:relative;z-index:2;width:min(214px,58vw);aspect-ratio:4/5;margin:0 auto 22px;padding:7px;border:1.5px solid var(--acc);border-radius:999px 999px 20px 20px;background:#fff;box-shadow:0 0 0 7px rgba(216,166,179,.18),0 16px 44px rgba(184,117,136,.22)}
-.arco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 14px 14px}
-.moño{position:absolute;z-index:3;width:56px;top:-14px;left:50%;transform:translateX(-50%)}
-.pet{position:absolute;pointer-events:none;color:var(--acc);animation:cae 9s ease-in-out infinite;opacity:.8}
-@keyframes cae{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(14px) rotate(14deg)}}
-.corazones{margin-top:14px;color:var(--acc2);letter-spacing:.5em;font-size:12px}
-.detail-card,.info-card,.fcard,.countdown-cell{box-shadow:0 6px 22px rgba(184,117,136,.08)}
-
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
@@ -116,11 +105,38 @@ footer{padding:56px 28px 46px;text-align:center}
 .lightbox.open{display:flex}
 .lightbox img{max-width:100%;max-height:92vh;border-radius:14px}
 .lightbox button{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+:root{--bg:#FBEEF0;--ink:#5A3F48;--muted:#8E727B;--acc:#E3A9B8;--acc2:#B2677D;--line:rgba(178,103,125,.35);--card:rgba(255,255,255,.78);--field:#fff;--btn:#C98A9B;--btn-ink:#fff;--shadow:0 10px 26px rgba(201,138,155,.30);--r:10px;--serif:'Cormorant Garamond',serif;--sans:'Montserrat',sans-serif;--title:'Parisienne','Cormorant Garamond',cursive}
+body{background:radial-gradient(#EFC3CD 1.3px,transparent 1.6px) 0 0/24px 24px,linear-gradient(180deg,#FCF0F1,#FFF7F3)}
+.section-title{font-family:'Parisienne','Cormorant Garamond',cursive;font-style:normal;font-weight:400;font-size:clamp(40px,10vw,54px);color:var(--acc2)}
+.portada-title{font-style:normal;font-weight:400;font-size:clamp(70px,19vw,108px);color:var(--acc2);line-height:.95}
+.portada-title span{font-size:.62em;color:#8E4A60}
+.fan{position:relative;width:min(300px,80vw);height:calc(min(300px,80vw)*.92);margin:0 auto 22px}
+.pol{position:absolute;background:#fff;padding:7px 7px 26px;box-shadow:0 10px 26px rgba(120,60,80,.22);border-radius:3px}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.p-c{width:58%;left:21%;top:0;rotate:-2deg;z-index:3;animation:flotar 6s ease-in-out infinite}
+.p-l{width:46%;left:0;top:14%;rotate:-11deg;z-index:1}
+.p-r{width:46%;right:0;top:16%;rotate:10deg;z-index:2}
+.tape{position:absolute;top:-11px;left:50%;width:66px;height:20px;margin-left:-33px;background:rgba(232,185,197,.75);rotate:3deg;z-index:4}
+.pet{position:absolute;pointer-events:none;color:var(--acc);animation:cae2 9s ease-in-out infinite;opacity:.8}
+@keyframes cae2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(14px) rotate(14deg)}}
+.corazones{margin-top:14px;color:var(--acc2);letter-spacing:.5em;font-size:12px}
+.detail-card,.info-card,.fcard{border:1.5px dashed var(--acc);border-radius:10px;box-shadow:0 6px 18px rgba(184,117,136,.10);position:relative}
+.detail-card::before,.fcard::before{content:'';position:absolute;top:-9px;left:50%;width:54px;height:16px;margin-left:-27px;background:rgba(232,185,197,.7);rotate:-3deg}
+.countdown-cell{border-radius:50%;width:74px;height:74px;flex:0 0 74px;padding:0;display:flex;flex-direction:column;justify-content:center;border:1.5px dashed var(--acc);background:#fff}
+.countdown-num{font-size:28px;line-height:1}
+.countdown-label{margin-top:3px}
+.galeria-item{background:#fff;border:0;border-radius:3px;box-shadow:0 8px 22px rgba(120,60,80,.2);width:212px;aspect-ratio:4/5.2;rotate:-3deg}
+.galeria-item:nth-child(even){rotate:2.5deg}
+.galeria-item:nth-child(3n){rotate:-1deg}
+.galeria-item img{inset:8px 8px 34px 8px;width:calc(100% - 16px);height:calc(100% - 42px)}
+.galeria-item::before{content:'';position:absolute;top:-6px;left:50%;width:54px;height:16px;margin-left:-27px;background:rgba(232,185,197,.7);rotate:2deg;z-index:2}
+.galeria-carrusel{padding:18px 28px 26px}
+.frase{font-family:'Parisienne',cursive;font-style:normal;font-weight:400;font-size:clamp(30px,8vw,38px);line-height:1.25;color:#8E4A60}
+.frase em{color:var(--acc2)}
 </style></head><body>
 <section class="portada" id="landing"><span class="pet" style="top:8%;left:12%;animation-delay:0s"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:15%;right:10%;animation-delay:2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:46%;left:6%;animation-delay:4s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:58%;right:7%;animation-delay:1s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="bottom:12%;left:18%;animation-delay:3s"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="bottom:9%;right:20%;animation-delay:5s"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
 <div style="position:relative;z-index:2"><div class="brand-mark-top">milar</div>
-<div class="bola-wrap" style="right:7%;--bs:58px;--hl:44px;width:58px"><div class="hilo"></div><div class="bola"></div></div>
-<div class="arco brillo"><svg class="moño" viewBox="0 0 64 40"><path d="M32 20 C22 4 6 2 4 12 C2 24 20 28 32 20 Z" fill="#E8B9C5" stroke="#B87588" stroke-width="1.3"/><path d="M32 20 C42 4 58 2 60 12 C62 24 44 28 32 20 Z" fill="#E8B9C5" stroke="#B87588" stroke-width="1.3"/><circle cx="32" cy="20" r="5" fill="#D8949F" stroke="#B87588" stroke-width="1.3"/><path d="M30 24 L22 38 M34 24 L42 38" stroke="#B87588" stroke-width="1.5" stroke-linecap="round"/></svg><img src="/invitacion-uma-valentina-girly/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div>
+<div class="fan"><div class="pol p-l"><img src="/invitacion-uma-valentina-girly/foto-2.jpg" alt="" onerror="this.parentElement.style.display='none'"></div><div class="pol p-r"><img src="/invitacion-uma-valentina-girly/foto-3.jpg" alt="" onerror="this.parentElement.style.display='none'"></div><div class="pol p-c brillo"><i class="tape"></i><img src="/invitacion-uma-valentina-girly/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div></div>
 <div class="portada-welcome">Bienvenidos a la invitación de</div>
 <h1 class="portada-title">Uma<span>Valentina</span></h1>
 <div class="portada-sub">Mis quince años</div><div class="corazones">♡ ♡ ♡</div>
@@ -130,7 +146,7 @@ footer{padding:56px 28px 46px;text-align:center}
 <audio id="bgMusic" loop><source src="/invitacion-uma-valentina-girly/musica.mp3" type="audio/mpeg"></audio>
 <div id="fx"></div>
 <div id="mainContent" style="display:none;">
-<div class="bola-wrap bola-fijo"><div class="hilo"></div><div class="bola"></div></div>
+
 <section class="reveal is-visible">
   <div class="eyebrow">Falta poco</div>
   <div class="section-title">15 de enero, 2027</div>
@@ -166,8 +182,8 @@ footer{padding:56px 28px 46px;text-align:center}
       <label>¿Asistís?</label>
       <div class="opts" id="asiste"><button type="button" data-v="Sí" class="on">¡Sí, voy!</button><button type="button" data-v="No">No puedo</button></div>
       <div id="siExtra">
-        <label for="f-cant">Cantidad de personas</label>
-        <select id="f-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        <label for="f-cant">Nombre de quienes asisten <span style="text-transform:none;letter-spacing:0">(incluyéndote)</span></label>
+        <input type="text" id="f-cant" maxlength="200" placeholder="Ej: Ana, Juan y Sofi">
         <label for="f-rest">Restricción alimentaria <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
         <input type="text" id="f-rest" maxlength="120" placeholder="Vegano, celíaco, alergias…">
         <label for="f-song">Sugerí una canción <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
