@@ -54,6 +54,8 @@
     background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 100% 100%, 100% 100%, 100% 100%;
   }
 
+  .portada-foto{ position:relative; z-index:2; width:min(206px,56vw); aspect-ratio:4/5; margin:0 auto 22px; padding:6px; border:1.4px solid var(--champagne-deep); border-radius:999px 999px 18px 18px; background:rgba(255,253,248,0.55); box-shadow:0 14px 34px rgba(138,111,69,0.18); }
+  .portada-foto img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; border-radius:999px 999px 12px 12px; }
   .frame-box{ position:absolute; inset: 22px; border: 1px solid var(--champagne-deep); opacity: 0.3; pointer-events:none; }
   .arch-frame{ position:relative; width: min(300px, 78vw); margin: 0 auto; border: 1.4px solid var(--champagne-deep); border-radius: 160px 160px 160px 160px; padding: 56px 26px 44px; background: rgba(255,253,248,0.4); z-index:2; }
   .portada-float{ position:absolute; z-index:1; pointer-events:none; }
@@ -200,6 +202,8 @@
     <img class="portada-float pf-4" src="/invitacion-uma/flores/florcitas-tallo.png" alt="">
     <img class="portada-float pf-5" src="/invitacion-uma/flores/flor-blanca.png" alt="">
 
+    <div class="portada-foto"><img src="/invitacion-uma/foto-1.jpg" alt="Uma" onerror="this.parentElement.style.display='none'"></div>
+
     <div class="portada-welcome">Bienvenidos a la invitación de</div>
     <h1 class="portada-title">Uma</h1>
     <div class="portada-sub">
@@ -302,11 +306,14 @@
   <div class="section-title">Este recorrido</div>
   <div class="galeria-carrusel" style="position:relative;">
     <img src="/invitacion-uma/flores/mariposas.png" alt="" style="position:absolute; width:40px; top:-14px; left:8px; z-index:3; pointer-events:none; transform:rotate(-10deg);">
-    <div class="galeria-item"><img src="fotos/foto-1.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
-    <div class="galeria-item"><img src="fotos/foto-2.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
-    <div class="galeria-item"><img src="fotos/foto-3.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
-    <div class="galeria-item"><img src="fotos/foto-4.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
-    <div class="galeria-item"><img src="fotos/foto-5.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-2.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-3.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-4.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-5.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-6.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-7.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-8.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
+    <div class="galeria-item"><img src="/invitacion-uma/foto-9.jpg" alt="Uma" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="#8A6F45" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="2"/><path d="M3 16 L9 12 L13 15 L21 9"/></svg></div>
   </div>
   <div class="galeria-hint">Deslizá para ver más →</div>
 </section>
