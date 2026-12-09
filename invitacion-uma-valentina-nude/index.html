@@ -1,11 +1,12 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MILAR — Invitación Digital · Uma Valentina</title><meta name="theme-color" content="#F3ECE2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#F3ECE2;--ink:#3B322B;--muted:#85766A;--acc:#B9A48D;--acc2:#8A6F57;--line:rgba(138,111,87,.28);--card:rgba(255,252,247,.75);--field:#FFFCF7;--btn:#3B322B;--btn-ink:#F3ECE2;--shadow:0 10px 26px rgba(59,50,43,.18);--r:4px;--serif:'Playfair Display',serif;--sans:'Jost','Montserrat',sans-serif;--title:'Playfair Display',serif}
+<style>:root{--bg:#F3ECE2;--ink:#3B322B;--muted:#85766A;--acc:#B9A48D;--acc2:#8A6F57;--line:rgba(138,111,87,.28);--card:rgba(255,252,247,.75);--field:#FFFCF7;--btn:#3B322B;--btn-ink:#F3ECE2;--shadow:0 10px 26px rgba(59,50,43,.18);--r:4px;--serif:'Playfair Display',serif;--sans:'Jost','Montserrat',sans-serif;--title:'Playfair Display',serif;--b1:#FFF8EA;--b2:#D9C3A5;--b3:#8A6F57;--bl:rgba(90,66,44,.35);--bglow:rgba(217,195,165,.7)}
 body{background:#F3ECE2}
 #landing.portada{padding:0 0 56px;justify-content:flex-start}
 .hero{position:relative;width:100%;height:68svh;min-height:420px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 40%}
+@keyframes kb{to{transform:scale(1.09)}}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(243,236,226,0) 55%,#F3ECE2 100%)}
 .hero .brand-mark-top{position:absolute;top:18px;left:0;right:0;z-index:3;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);margin:0}
 .txt{margin-top:-64px;position:relative;z-index:2;padding:0 28px}
@@ -62,6 +63,41 @@ section{padding:84px 28px;text-align:center;position:relative}
 .alias-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px dashed var(--acc2);border-radius:12px}
 .alias-row b{font-weight:600;color:var(--acc2);font-size:15px;word-break:break-all}
 .alias-row button{flex-shrink:0;background:var(--btn);color:var(--btn-ink);border:none;border-radius:999px;padding:8px 14px;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.galeria-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto}.galeria-grid .galeria-item{width:auto}
+.galeria-carrusel::-webkit-scrollbar{height:5px}.galeria-carrusel::-webkit-scrollbar-thumb{background:var(--acc);border-radius:4px}
+
+/* ===== animaciones ===== */
+.bola-wrap{position:absolute;top:0;z-index:4;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite;pointer-events:none}
+.bola-wrap .hilo{position:absolute;left:50%;top:-60px;width:1px;height:calc(var(--hl,40px) + 60px);background:linear-gradient(var(--bl),var(--b1))}
+.bola-wrap .hilo{top:0;height:calc(var(--hl,40px) + 6px)}
+.bola-wrap .bola{margin:var(--hl,40px) auto 0}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.bola{position:relative;width:var(--bs,70px);height:var(--bs,70px);border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--b1) 0,var(--b2) 48%,var(--b3) 100%);box-shadow:0 0 38px var(--bglow),inset -6px -8px 18px rgba(0,0,0,.28);overflow:hidden}
+.bola::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,var(--bl) 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,var(--bl) 0 1px,transparent 1px 8px);animation:facetas 2.6s linear infinite}
+.bola::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0,rgba(255,255,255,.65) 7%,rgba(255,255,255,0) 15%,rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 55%,rgba(255,255,255,.5) 82%,rgba(255,255,255,0) 100%);mix-blend-mode:overlay;animation:girar 5s linear infinite}
+@keyframes facetas{to{background-position:8px 0,0 0}}
+@keyframes girar{to{transform:rotate(360deg)}}
+.bola-fijo{position:fixed;top:0;right:14px;z-index:6;--bs:44px;--hl:34px;width:44px}
+.bola-fijo.bola-wrap{position:fixed}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#fx span{position:absolute;top:-30px;will-change:transform,opacity;animation:cae linear infinite}
+@keyframes cae{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:var(--o,.8)}90%{opacity:var(--o,.8)}100%{transform:translate3d(var(--dx,20px),110vh,0) rotate(var(--rot,180deg));opacity:0}}
+#fx span.sube{top:auto;bottom:-20px;animation-name:sube}
+@keyframes sube{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:var(--o,.7)}85%{opacity:var(--o,.7)}100%{transform:translate3d(var(--dx,20px),-110vh,0);opacity:0}}
+#mainContent{position:relative;z-index:2}
+.brillo{position:relative;overflow:hidden}
+.brillo::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:barrido 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes barrido{0%,55%{left:-60%}100%{left:130%}}
+.countdown-cell:nth-child(4){animation:pulso 1s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.07)}}
+.galeria-item{animation:flotar 6s ease-in-out infinite}
+.galeria-item:nth-child(even){animation-delay:-3s}
+@keyframes flotar{50%{transform:translateY(-6px)}}
+.detail-card,.fcard{transition:transform .35s ease,box-shadow .35s ease}
+.detail-card:hover,.fcard:hover{transform:translateY(-3px)}
+.btn-primary,.music-choice button.solid{animation:latido 2.8s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.bola-wrap,.bola::before,.bola::after,#fx span,.brillo::after,.countdown-cell,.galeria-item,.btn-primary,.music-choice button.solid{animation:none!important}}
 /* formularios */
 .fcard{max-width:420px;margin:0 auto;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:26px 22px}
 .fcard label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
@@ -90,7 +126,7 @@ footer{padding:56px 28px 46px;text-align:center}
 .lightbox button{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
 </style></head><body>
 <section class="portada" id="landing">
-<div class="hero"><div class="brand-mark-top">milar</div><img src="/invitacion-uma-valentina-nude/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div>
+<div class="hero"><div class="bola-wrap" style="right:8%;--bs:62px;--hl:50px;width:62px"><div class="hilo"></div><div class="bola"></div></div><div class="brand-mark-top">milar</div><img src="/invitacion-uma-valentina-nude/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div>
 <div class="txt"><div class="portada-welcome">Estás invitado a los quince de</div>
 <h1 class="portada-title">Uma<span>Valentina</span></h1><div class="linea"></div>
 <div class="portada-sub">15 · 01 · 2027</div>
@@ -98,7 +134,9 @@ footer{padding:56px 28px 46px;text-align:center}
 </section>
 
 <audio id="bgMusic" loop><source src="/invitacion-uma-valentina-nude/musica.mp3" type="audio/mpeg"></audio>
+<div id="fx"></div>
 <div id="mainContent" style="display:none;">
+<div class="bola-wrap bola-fijo"><div class="hilo"></div><div class="bola"></div></div>
 <section class="reveal is-visible">
   <div class="eyebrow">Falta poco</div>
   <div class="section-title">15 de enero, 2027</div>
@@ -169,7 +207,7 @@ footer{padding:56px 28px 46px;text-align:center}
   <div class="eyebrow">Un poco de mí</div>
   <div class="section-title">Este recorrido</div>
   <div class="divider"><i></i></div>
-  <div class="galeria-carrusel" style="justify-content:center;overflow:visible;flex-wrap:wrap"><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-2.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-3.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div></div><div class="galeria-hint">Tocá una foto para agrandarla</div>
+  <div class="galeria-grid"><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-2.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-3.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-4.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-5.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-6.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-7.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-8.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-nude/foto-9.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div></div><div class="galeria-hint">Tocá una foto para agrandarla</div>
 </section>
 <section class="reveal">
   <div class="eyebrow">Para tener en cuenta</div>
@@ -213,5 +251,17 @@ const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.galeria-item').forEach(it=>it.onclick=()=>{lbImg.src=it.querySelector('img').src;lb.classList.add('open')});
 lb.onclick=()=>lb.classList.remove('open');
 const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('is-visible');io.unobserve(x.target)}})},{threshold:.12});
+
+(function(){const T='nude',fx=document.getElementById('fx');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const N=T==='disco'?26:T==='girly'?16:20;
+ for(let i=0;i<N;i++){const e=document.createElement('span'),r=Math.random;
+  const dur=(T==='girly'?9:T==='nude'?14:7)+r()*8;
+  e.style.left=(r()*100)+'vw';e.style.animationDuration=dur+'s';e.style.animationDelay=(-r()*dur)+'s';
+  e.style.setProperty('--dx',((r()-.5)*90)+'px');e.style.setProperty('--rot',((r()-.5)*540)+'deg');
+  if(T==='disco'){const z=2+r()*4;e.style.width=e.style.height=z+'px';e.style.background=['#fff','#E6E8F0','#D9CBE3','#CFE0E6','#F1DEE4'][i%5];e.style.borderRadius=r()>.5?'50%':'1px';e.style.boxShadow='0 0 6px rgba(255,255,255,.8)';e.style.setProperty('--o',.5+r()*.5);}
+  else if(T==='girly'){e.textContent=['♡','♥','✿','❀'][i%4];e.style.color=['#E8B9C5','#D8A6B3','#F2CFD6','#C98A9B'][i%4];e.style.fontSize=(10+r()*14)+'px';e.style.setProperty('--o',.35+r()*.4);}
+  else{const z=2+r()*3;e.className='sube';e.style.width=e.style.height=z+'px';e.style.borderRadius='50%';e.style.background=['#C9AE8F','#D9C3A5','#B9A48D'][i%3];e.style.boxShadow='0 0 8px rgba(201,174,143,.8)';e.style.setProperty('--o',.35+r()*.45);}
+  fx.appendChild(e);}
+})();
 </script>
 </body></html>
