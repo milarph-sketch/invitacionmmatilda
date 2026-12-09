@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILAR — Invitación Digital · Uma Valentina</title><meta name="theme-color" content="#FBF1F0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<style>:root{--bg:#FBF1F0;--ink:#5A3F48;--muted:#8E727B;--acc:#D8A6B3;--acc2:#B87588;--line:rgba(184,117,136,.30);--card:rgba(255,255,255,.7);--field:#fff;--btn:#C98A9B;--btn-ink:#fff;--shadow:0 10px 26px rgba(201,138,155,.30);--r:22px;--serif:'Cormorant Garamond',serif;--sans:'Montserrat',sans-serif;--title:'Parisienne','Cormorant Garamond',cursive}
+body{background:radial-gradient(ellipse at 50% 0%,#F8DDE2,transparent 60%),linear-gradient(180deg,#FBF1F0,#FFF8F3 50%,#FBF1F0)}
+.portada-title{font-style:normal;font-weight:400;font-size:clamp(64px,17vw,100px);color:var(--acc2)}
+.portada-title span{font-size:.7em;color:#A5586E}
+.arco{position:relative;z-index:2;width:min(214px,58vw);aspect-ratio:4/5;margin:0 auto 22px;padding:7px;border:1.5px solid var(--acc);border-radius:999px 999px 20px 20px;background:#fff;box-shadow:0 0 0 7px rgba(216,166,179,.18),0 16px 44px rgba(184,117,136,.22)}
+.arco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 14px 14px}
+.moño{position:absolute;z-index:3;width:56px;top:-14px;left:50%;transform:translateX(-50%)}
+.pet{position:absolute;pointer-events:none;color:var(--acc);animation:cae 9s ease-in-out infinite;opacity:.8}
+@keyframes cae{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(14px) rotate(14deg)}}
+.corazones{margin-top:14px;color:var(--acc2);letter-spacing:.5em;font-size:12px}
+.detail-card,.info-card,.fcard,.countdown-cell{box-shadow:0 6px 22px rgba(184,117,136,.08)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:11px;color:var(--acc);font-weight:500;text-align:center}
+section{padding:84px 28px;text-align:center;position:relative}
+.section-title{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(30px,7vw,42px);color:var(--ink);margin-bottom:6px}
+.section-sub{font-size:14px;color:var(--muted);max-width:380px;margin:0 auto 30px;line-height:1.7}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto;color:var(--acc)}
+.divider::before,.divider::after{content:'';width:34px;height:1px;background:var(--acc);opacity:.5}
+.divider i{width:6px;height:6px;border-radius:50%;background:var(--acc);display:block}
+.countdown-grid{display:flex;justify-content:center;gap:9px}
+.countdown-cell{width:72px;flex:0 1 72px;padding:20px 0 15px;border:1px solid var(--line);background:var(--card);border-radius:var(--r)}
+.countdown-num{font-family:var(--serif);font-weight:600;font-size:34px;color:var(--acc2)}
+.countdown-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.frase{max-width:420px;margin:0 auto;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(24px,6vw,30px);line-height:1.4;color:var(--ink)}
+.frase em{color:var(--acc2)}
+.detail-cards,.info-grid{display:flex;flex-direction:column;gap:16px;max-width:420px;margin:0 auto}
+.detail-card,.info-card{border:1px solid var(--line);padding:28px 24px;background:var(--card);border-radius:var(--r)}
+.detail-card .eyebrow{margin-bottom:10px}
+.detail-card-title{font-family:var(--serif);font-style:italic;font-weight:600;font-size:25px;color:var(--ink)}
+.detail-card-sub,.info-card-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6}
+.info-card{text-align:left}
+.info-card-title{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;color:var(--ink)}
+.link-underline{display:inline-block;margin-top:16px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--acc2);border:none;border-bottom:1px solid var(--acc2);padding-bottom:2px;cursor:pointer;background:none;font-family:var(--sans);font-weight:500;text-decoration:none}
+.btn-primary,.music-choice button.solid{display:inline-block;background:var(--btn);color:var(--btn-ink);padding:16px 38px;font-size:11px;text-transform:uppercase;letter-spacing:.18em;border:1px solid var(--btn);cursor:pointer;font-family:var(--sans);font-weight:600;border-radius:999px;text-decoration:none;box-shadow:var(--shadow)}
+.btn-primary[disabled]{opacity:.6}
+.music-choice{margin-top:34px;display:flex;gap:14px;justify-content:center;position:relative;z-index:2}
+.music-choice button{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;border-radius:999px}
+@media(max-width:480px){.music-choice{flex-direction:column;width:100%;max-width:290px;margin-left:auto;margin-right:auto}.music-choice button{width:100%;padding:14px 10px;white-space:nowrap}}
+.portada{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 28px;overflow:hidden}
+.brand-mark-top{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--acc2);letter-spacing:.14em;margin-bottom:20px}
+.portada-welcome{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+.portada-title{font-family:var(--title);font-weight:500;font-style:italic;font-size:clamp(50px,13vw,84px);line-height:1.02;color:var(--ink)}
+.portada-title span{display:block;font-size:.62em;color:var(--acc2)}
+.portada-sub{font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-top:16px;color:var(--acc2)}
+.galeria-carrusel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 28px 20px;margin:0 -28px}
+.galeria-item{flex:0 0 auto;width:236px;aspect-ratio:4/5;scroll-snap-align:center;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;background:var(--card);cursor:zoom-in}
+.galeria-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.galeria-hint{font-size:11px;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+.alias-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px dashed var(--acc2);border-radius:12px}
+.alias-row b{font-weight:600;color:var(--acc2);font-size:15px;word-break:break-all}
+.alias-row button{flex-shrink:0;background:var(--btn);color:var(--btn-ink);border:none;border-radius:999px;padding:8px 14px;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+/* formularios */
+.fcard{max-width:420px;margin:0 auto;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:26px 22px}
+.fcard label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+.fcard label:first-child{margin-top:0}#siExtra{margin-top:16px}
+.fcard input[type=text],.fcard select,.fcard textarea{width:100%;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
+.fcard input:focus,.fcard select:focus{border-color:var(--acc2)}
+.opts{display:flex;gap:10px}
+.opts button{flex:1;font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;padding:13px 8px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+.opts button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.fcard .btn-primary{width:100%;margin-top:22px;text-align:center}
+.fmsg{font-size:13px;margin-top:14px;text-align:center;min-height:18px;color:var(--acc2)}
+.gracias{display:none;text-align:center;padding:14px 4px}
+.gracias .t{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--ink);margin-bottom:8px}
+.gracias p{font-size:14px;color:var(--muted);line-height:1.6}
+.song-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+footer{padding:56px 28px 46px;text-align:center}
+.footer-mark{font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;color:var(--ink);margin-bottom:10px}
+.footer-tag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:.7}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(min-width:720px){section{padding:110px 60px}}
+.lightbox{position:fixed;inset:0;background:rgba(10,10,12,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:14px}
+.lightbox button{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:30px;cursor:pointer}
+</style></head><body>
+<section class="portada" id="landing"><span class="pet" style="top:8%;left:12%;animation-delay:0s"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:15%;right:10%;animation-delay:2s"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:46%;left:6%;animation-delay:4s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="top:58%;right:7%;animation-delay:1s"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="bottom:12%;left:18%;animation-delay:3s"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="pet" style="bottom:9%;right:20%;animation-delay:5s"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>
+<div style="position:relative;z-index:2"><div class="brand-mark-top">milar</div>
+<div class="arco"><svg class="moño" viewBox="0 0 64 40"><path d="M32 20 C22 4 6 2 4 12 C2 24 20 28 32 20 Z" fill="#E8B9C5" stroke="#B87588" stroke-width="1.3"/><path d="M32 20 C42 4 58 2 60 12 C62 24 44 28 32 20 Z" fill="#E8B9C5" stroke="#B87588" stroke-width="1.3"/><circle cx="32" cy="20" r="5" fill="#D8949F" stroke="#B87588" stroke-width="1.3"/><path d="M30 24 L22 38 M34 24 L42 38" stroke="#B87588" stroke-width="1.5" stroke-linecap="round"/></svg><img src="/invitacion-uma-valentina-girly/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div>
+<div class="portada-welcome">Bienvenidos a la invitación de</div>
+<h1 class="portada-title">Uma<span>Valentina</span></h1>
+<div class="portada-sub">Mis quince años</div><div class="corazones">♡ ♡ ♡</div>
+<div class="music-choice"><button class="solid" id="withMusic">Ingresar con música</button><button id="withoutMusic">Sin música</button></div></div>
+</section>
+
+<audio id="bgMusic" loop><source src="/invitacion-uma-valentina-girly/musica.mp3" type="audio/mpeg"></audio>
+<div id="mainContent" style="display:none;">
+<section class="reveal is-visible">
+  <div class="eyebrow">Falta poco</div>
+  <div class="section-title">15 de enero, 2027</div>
+  <div class="divider"><i></i></div>
+  <div class="countdown-grid">
+    <div class="countdown-cell"><div class="countdown-num" id="cd-dias">--</div><div class="countdown-label">Días</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-horas">--</div><div class="countdown-label">Hs</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-min">--</div><div class="countdown-label">Min</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-seg">--</div><div class="countdown-label">Seg</div></div>
+  </div>
+  <div style="height:54px"></div>
+  <p class="frase">Quince años, una noche y todas las ganas de compartirla con vos. <em>Vení a brillar conmigo.</em></p>
+</section>
+<section class="reveal">
+  <div class="eyebrow">La fiesta</div>
+  <div class="section-title">Todos los detalles</div>
+  <div class="divider"><i></i></div>
+  <div class="detail-cards">
+    <div class="detail-card"><div class="eyebrow">Día y hora</div><div class="detail-card-title">Viernes 15 de enero</div><div class="detail-card-sub">Desde las 21:00 hs</div><button class="link-underline" data-cal>Agendar</button></div>
+    <div class="detail-card"><div class="eyebrow">Lugar</div><div class="detail-card-title">Salón Pino Azul</div><div class="detail-card-sub">La Niña 1015</div><a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Pino+Azul+La+Ni%C3%B1a+1015" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="detail-card"><div class="eyebrow">Dress code</div><div class="detail-card-title">Elegante sport</div></div>
+  </div>
+</section>
+<section class="reveal" id="confirmar">
+  <div class="eyebrow">Confirmación</div>
+  <div class="section-title">¿Vas a acompañarme?</div>
+  <div class="divider"><i></i></div>
+  <p class="section-sub">Confirmá tu asistencia antes del <strong style="color:var(--acc2);font-weight:500">1 de enero</strong>. Completá uno por grupo familiar.</p>
+  <div class="fcard" id="rsvpCard">
+    <form id="rsvpForm" autocomplete="off">
+      <label for="f-nombre">Nombre y apellido</label>
+      <input type="text" id="f-nombre" required maxlength="80" placeholder="Tu nombre">
+      <label>¿Asistís?</label>
+      <div class="opts" id="asiste"><button type="button" data-v="Sí" class="on">¡Sí, voy!</button><button type="button" data-v="No">No puedo</button></div>
+      <div id="siExtra">
+        <label for="f-cant">Cantidad de personas</label>
+        <select id="f-cant"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        <label for="f-rest">Restricción alimentaria <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+        <input type="text" id="f-rest" maxlength="120" placeholder="Vegano, celíaco, alergias…">
+        <label for="f-song">Sugerí una canción <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+        <input type="text" id="f-song" maxlength="120" placeholder="Artista – tema">
+      </div>
+      <button class="btn-primary" type="submit" id="rsvpBtn">Confirmar</button>
+      <div class="fmsg" id="rsvpMsg"></div>
+    </form>
+    <div class="gracias" id="rsvpOk"><div class="t">¡Gracias!</div><p id="rsvpOkTxt">Tu respuesta llegó.</p></div>
+  </div>
+  <p class="song-note">¿Preferís avisar por WhatsApp? <a class="link-underline" style="margin:0" id="waBtn" href="#" target="_blank" rel="noopener">Escribime</a></p>
+</section>
+<section class="reveal">
+  <div class="eyebrow">Para bailar</div>
+  <div class="section-title">¿Qué canción no puede faltar?</div>
+  <div class="divider"><i></i></div>
+  <p class="section-sub">Sumá tu tema favorito a la playlist de la noche.</p>
+  <div class="fcard" id="songCard">
+    <form id="songForm" autocomplete="off">
+      <label for="s-nombre">Tu nombre</label>
+      <input type="text" id="s-nombre" required maxlength="80" placeholder="Tu nombre">
+      <label for="s-song">Canción</label>
+      <input type="text" id="s-song" required maxlength="120" placeholder="Artista – tema">
+      <button class="btn-primary" type="submit">Enviar canción</button>
+      <div class="fmsg" id="songMsg"></div>
+    </form>
+    <div class="gracias" id="songOk"><div class="t">¡Anotada!</div><p>La sumamos a la lista. Podés mandar otra.</p><button class="link-underline" id="otra" type="button">Sugerir otra</button></div>
+  </div>
+</section>
+<section class="reveal">
+  <div class="eyebrow">Un poco de mí</div>
+  <div class="section-title">Este recorrido</div>
+  <div class="divider"><i></i></div>
+  <div class="galeria-carrusel" style="justify-content:center;overflow:visible;flex-wrap:wrap"><div class="galeria-item"><img src="/invitacion-uma-valentina-girly/foto-2.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div><div class="galeria-item"><img src="/invitacion-uma-valentina-girly/foto-3.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div></div><div class="galeria-hint">Tocá una foto para agrandarla</div>
+</section>
+<section class="reveal">
+  <div class="eyebrow">Para tener en cuenta</div>
+  <div class="section-title">Antes de venir</div>
+  <div class="divider"><i></i></div>
+  <div class="info-grid"><div class="info-card"><div class="info-card-title">Regalos</div><div class="info-card-sub">Tu presencia esa noche ya es el mejor regalo. Si además querés tener un detalle conmigo, podés hacerlo por acá:</div><div class="alias-row"><b id="aliasTxt">uma.valentina25</b><button type="button" id="copiarAlias">Copiar</button></div></div></div>
+</section>
+<footer><div class="footer-mark">Uma Valentina · Mis 15</div><div class="footer-tag">Hecho con MILAR</div></footer>
+</div>
+<div class="lightbox" id="lightbox"><button type="button" aria-label="Cerrar">&times;</button><img alt=""></div>
+<script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSem_EigLvm91IvF2OMe6w1v6SpIcJXxRvnk0fcK9rtcYh6aQw/formResponse', E={"nombre": "entry.679869706", "asiste": "entry.2047185445", "cant": "entry.807528295", "rest": "entry.82053421", "cancion": "entry.170985647"};
+function enviar(d){return fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});}
+const target=new Date('2027-01-15T21:00:00');
+function tick(){let diff=target-new Date();if(diff<0)diff=0;const d=Math.floor(diff/86400000),h=Math.floor((diff/3600000)%24),m=Math.floor((diff/60000)%60),s=Math.floor((diff/1000)%60);
+ document.getElementById('cd-dias').textContent=d;document.getElementById('cd-horas').textContent=String(h).padStart(2,'0');document.getElementById('cd-min').textContent=String(m).padStart(2,'0');document.getElementById('cd-seg').textContent=String(s).padStart(2,'0');}
+tick();setInterval(tick,1000);
+const audio=document.getElementById('bgMusic');
+function entrar(mus){if(mus){audio.play().catch(()=>{});}document.getElementById('landing').style.display='none';document.getElementById('mainContent').style.display='block';window.scrollTo({top:0,behavior:'instant'});document.querySelectorAll('.reveal').forEach(r=>io.observe(r));}
+document.getElementById('withMusic').onclick=()=>entrar(true);
+document.getElementById('withoutMusic').onclick=()=>entrar(false);
+// RSVP
+let asiste='Sí';
+document.querySelectorAll('#asiste button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#asiste button').forEach(x=>x.classList.remove('on'));b.classList.add('on');asiste=b.dataset.v;document.getElementById('siExtra').style.display=asiste==='Sí'?'block':'none';document.getElementById('rsvpBtn').textContent=asiste==='Sí'?'Confirmar':'Enviar respuesta';});
+document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('rsvpBtn');btn.disabled=true;
+ const d={};d[E.nombre]=document.getElementById('f-nombre').value.trim();d[E.asiste]=asiste;
+ if(asiste==='Sí'){d[E.cant]=document.getElementById('f-cant').value;d[E.rest]=document.getElementById('f-rest').value.trim();d[E.cancion]=document.getElementById('f-song').value.trim();}
+ try{await enviar(d);}catch(_){}
+ document.getElementById('rsvpForm').style.display='none';document.getElementById('rsvpOk').style.display='block';
+ document.getElementById('rsvpOkTxt').textContent=asiste==='Sí'?'Confirmaste tu asistencia. ¡Te espero para brillar juntos!':'Gracias por avisar. ¡Te voy a extrañar!';});
+// Canción
+document.getElementById('songForm').addEventListener('submit',async e=>{e.preventDefault();const d={};d[E.nombre]=document.getElementById('s-nombre').value.trim();d[E.cancion]=document.getElementById('s-song').value.trim();d[E.asiste]='(solo canción)';
+ try{await enviar(d);}catch(_){}
+ document.getElementById('songForm').style.display='none';document.getElementById('songOk').style.display='block';});
+document.getElementById('otra').onclick=()=>{document.getElementById('s-song').value='';document.getElementById('songForm').style.display='block';document.getElementById('songOk').style.display='none';};
+const msg='Hola! Confirmo mi asistencia a los 15 de Uma Valentina (15/01/2027). Mi nombre es: ';
+document.getElementById('waBtn').href='https://wa.me/5491154244916?text='+encodeURIComponent(msg);
+document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270115T210000','DTEND:20270116T040000','SUMMARY:Mis 15 — Uma Valentina','LOCATION:Salón Pino Azul, La Niña 1015','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-uma-valentina.ics';a.click();};
+document.getElementById('copiarAlias').onclick=e=>{const t=document.getElementById('aliasTxt').textContent,b=e.currentTarget,ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok).catch(ok)}else ok();};
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+document.querySelectorAll('.galeria-item').forEach(it=>it.onclick=()=>{lbImg.src=it.querySelector('img').src;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('is-visible');io.unobserve(x.target)}})},{threshold:.12});
+</script>
+</body></html>
