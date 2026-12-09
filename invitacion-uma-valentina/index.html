@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILAR — Invitación Digital · Uma Valentina</title>
+<meta name="theme-color" content="#0A1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche: #0A1020;
+    --noche-2: #121B36;
+    --amarillo: #F5C518;
+    --amarillo-suave: #FFD95A;
+    --crema: #FFF4D6;
+    --gris: #B9C0D8;
+    --vidrio: rgba(255,255,255,0.055);
+    --linea: rgba(245,197,24,0.30);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1.2px 1.2px at 12% 8%, rgba(255,244,214,.55), transparent),
+      radial-gradient(1px 1px at 82% 14%, rgba(255,244,214,.4), transparent),
+      radial-gradient(1.4px 1.4px at 36% 26%, rgba(255,217,90,.5), transparent),
+      radial-gradient(1px 1px at 68% 38%, rgba(255,244,214,.35), transparent),
+      radial-gradient(1.2px 1.2px at 22% 52%, rgba(255,244,214,.4), transparent),
+      radial-gradient(1px 1px at 90% 64%, rgba(255,217,90,.45), transparent),
+      radial-gradient(1.2px 1.2px at 48% 78%, rgba(255,244,214,.4), transparent),
+      radial-gradient(1px 1px at 8% 92%, rgba(255,244,214,.35), transparent),
+      radial-gradient(ellipse at 50% 0%, rgba(245,197,24,0.16), transparent 55%),
+      linear-gradient(180deg, #0A1020 0%, #0E1730 45%, #0A1020 100%);
+    background-size: 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 520px 520px, 100% 100%, 100% 100%;
+    background-attachment: scroll;
+    color: var(--crema); font-family:'Montserrat', sans-serif; font-weight:300; overflow-x:hidden;
+  }
+  .eyebrow{ text-transform: uppercase; letter-spacing: 0.3em; font-size: 11px; color: var(--amarillo); font-weight: 500; text-align:center; }
+  .divider{ display:flex; align-items:center; justify-content:center; gap: 12px; margin: 22px auto; color: var(--amarillo); }
+  .divider::before, .divider::after{ content:''; width: 34px; height:1px; background: var(--amarillo); opacity:0.5; }
+  .divider svg{ width:14px; height:14px; fill: var(--amarillo); }
+
+  /* ---------- PORTADA ---------- */
+  .portada{ min-height: 100svh; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 56px 28px; overflow:hidden;
+    background: radial-gradient(ellipse at 50% 30%, rgba(245,197,24,0.20), transparent 55%); }
+  .brand-mark-top{ font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:500; font-size: 14px; color: var(--amarillo); letter-spacing: 0.14em; margin-bottom: 22px; }
+  .portada-foto{ position:relative; z-index:2; width:min(214px,58vw); aspect-ratio:4/5; margin:0 auto 24px; padding:6px; border:1.4px solid var(--amarillo); border-radius:999px 999px 18px 18px; background: rgba(10,16,32,0.6);
+    box-shadow: 0 0 0 6px rgba(245,197,24,0.08), 0 18px 60px rgba(245,197,24,0.28); }
+  .portada-foto img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20%; border-radius:999px 999px 12px 12px; }
+  .portada-welcome{ font-size: 12px; letter-spacing: 0.14em; color: var(--gris); margin-bottom: 4px; }
+  .portada-title{ font-family:'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: clamp(50px, 13vw, 84px); color: var(--crema); line-height: 1.02; text-shadow: 0 0 34px rgba(245,197,24,0.35); }
+  .portada-title span{ display:block; font-size: .62em; color: var(--amarillo); }
+  .portada-sub{ font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 16px; color: var(--amarillo-suave); display:flex; align-items:center; justify-content:center; gap:10px; }
+  .portada-sub svg{ width:12px; height:12px; fill: var(--amarillo); }
+  .music-choice{ margin-top: 36px; display:flex; gap: 16px; position:relative; z-index:2; }
+  .music-choice button{ font-family:'Montserrat', sans-serif; font-weight:600; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 14px 24px; border: 1px solid var(--amarillo); background: transparent; color: var(--crema); cursor:pointer; border-radius: 999px; }
+  .music-choice button.solid{ background: var(--amarillo); color: #1A1400; border-color: var(--amarillo); box-shadow: 0 8px 26px rgba(245,197,24,0.35); }
+  @media (max-width: 480px){
+    .music-choice{ flex-direction:column; width:100%; max-width:240px; gap:12px; }
+    .music-choice button{ width:100%; padding: 13px 18px; }
+  }
+
+  /* destellos */
+  .spark{ position:absolute; z-index:1; pointer-events:none; fill: var(--amarillo-suave); animation: titila 3.4s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(245,197,24,.7)); }
+  @keyframes titila{ 0%,100%{ opacity:.25; transform: scale(.7) rotate(0deg);} 50%{ opacity:1; transform: scale(1.1) rotate(18deg);} }
+  @media (prefers-reduced-motion: reduce){ .spark{ animation:none; opacity:.7; } }
+
+  /* ---------- SECCIONES ---------- */
+  section{ padding: 84px 28px; text-align:center; position:relative; }
+  .section-title{ font-family:'Cormorant Garamond', serif; font-weight:500; font-style: italic; font-size: clamp(30px, 7vw, 42px); color: var(--crema); margin-bottom: 6px; }
+  .section-sub{ font-size: 14px; color: var(--gris); max-width: 380px; margin: 0 auto 36px; line-height:1.7; }
+
+  .countdown-grid{ display:flex; justify-content:center; gap: 9px; flex-wrap: nowrap; }
+  .countdown-cell{ width: 72px; flex: 0 1 72px; padding: 20px 0 15px; border: 1px solid var(--linea); background: var(--vidrio); border-radius: 16px; backdrop-filter: blur(4px); }
+  .countdown-num{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size: 34px; color: var(--amarillo); }
+  .countdown-label{ font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gris); margin-top: 4px; }
+
+  .frase{ max-width: 420px; margin: 0 auto; font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:500; font-size: clamp(24px, 6vw, 30px); line-height:1.4; color: var(--crema); }
+  .frase em{ color: var(--amarillo); font-style: italic; }
+
+  .detail-cards{ display:flex; flex-direction:column; gap: 16px; max-width: 420px; margin: 0 auto; }
+  .detail-card{ border: 1px solid var(--linea); padding: 28px 24px; background: var(--vidrio); border-radius: 18px; position:relative; }
+  .detail-card .eyebrow{ margin-bottom: 10px; }
+  .detail-card-title{ font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:600; font-size: 25px; color: var(--crema); }
+  .detail-card-sub{ font-size: 13px; color: var(--gris); margin-top: 6px; line-height:1.6; }
+  .link-underline{ display:inline-block; margin-top: 16px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--amarillo); border-bottom: 1px solid var(--amarillo); padding-bottom: 2px; cursor:pointer; background:none; border-top:none; border-left:none; border-right:none; font-family:'Montserrat',sans-serif; font-weight:500; text-decoration:none; }
+
+  .rsvp{ background: linear-gradient(135deg, rgba(245,197,24,0.16), rgba(245,197,24,0.04)); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .btn-primary{ display:inline-block; background: var(--amarillo); color: #1A1400; padding: 16px 38px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; border:none; cursor:pointer; font-family:'Montserrat', sans-serif; font-weight:600; border-radius: 999px; text-decoration:none; box-shadow: 0 10px 30px rgba(245,197,24,0.3); }
+  .rsvp-nota{ font-size: 12px; color: var(--gris); margin-top: 18px; letter-spacing: .04em; }
+
+  /* ---------- GALERIA ---------- */
+  .galeria-carrusel{ display:flex; gap: 14px; overflow-x:auto; scroll-snap-type: x mandatory; padding: 8px 28px 20px; margin: 0 -28px; -webkit-overflow-scrolling: touch; }
+  .galeria-carrusel::-webkit-scrollbar{ height: 5px; }
+  .galeria-carrusel::-webkit-scrollbar-thumb{ background: var(--amarillo); border-radius: 4px; }
+  .galeria-item{ flex: 0 0 auto; width: 236px; aspect-ratio: 4/5; scroll-snap-align: center; border: 1px solid var(--linea); border-radius: 18px; overflow:hidden; position:relative; background: var(--noche-2); cursor: zoom-in; }
+  .galeria-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .galeria-hint{ font-size: 11px; color: var(--gris); margin-top: 10px; letter-spacing: 0.08em; }
+
+  .info-grid{ display:flex; flex-direction:column; gap: 16px; max-width: 420px; margin: 0 auto; }
+  .info-card{ border: 1px solid var(--linea); padding: 26px; background: var(--vidrio); text-align:left; border-radius: 18px; }
+  .info-card-title{ font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:600; font-size: 22px; color: var(--crema); }
+  .info-card-sub{ font-size: 13px; color: var(--gris); margin-top: 6px; line-height:1.6; }
+  .alias-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--amarillo); border-radius: 12px; }
+  .alias-row b{ font-weight:600; color: var(--amarillo); letter-spacing: .04em; font-size: 15px; word-break: break-all; }
+  .alias-row button{ flex-shrink:0; background: var(--amarillo); color:#1A1400; border:none; border-radius: 999px; padding: 8px 14px; font-family:'Montserrat',sans-serif; font-weight:600; font-size: 10px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+
+  footer{ padding: 56px 28px 46px; text-align:center; }
+  .footer-mark{ font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:600; font-size: 28px; color: var(--crema); margin-bottom: 10px; display:flex; align-items:center; justify-content:center; gap: 10px; }
+  .footer-mark svg{ width:14px; height:14px; fill: var(--amarillo); }
+  .footer-tag{ font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gris); opacity:.7; }
+
+  .reveal{ opacity:0; transform: translateY(16px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.is-visible{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+  @media (min-width: 720px){ section{ padding: 110px 60px; } }
+
+  /* lightbox */
+  .lightbox{ position:fixed; inset:0; background: rgba(5,8,18,0.94); display:none; align-items:center; justify-content:center; z-index:100; padding: 18px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:92vh; border-radius: 14px; border: 1px solid var(--linea); }
+  .lightbox button{ position:absolute; top:14px; right:18px; background:none; border:none; color: var(--crema); font-size: 30px; cursor:pointer; line-height:1; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><symbol id="estrella" viewBox="0 0 24 24"><path d="M12 0 C12.9 7.4 16.6 11.1 24 12 C16.6 12.9 12.9 16.6 12 24 C11.1 16.6 7.4 12.9 0 12 C7.4 11.1 11.1 7.4 12 0 Z"/></symbol></defs>
+</svg>
+
+<!-- PANTALLA 1: BIENVENIDA + ELECCIÓN DE MÚSICA -->
+<section class="portada" id="landing">
+  <svg class="spark" style="width:20px;height:20px;top:9%;left:14%;animation-delay:0s"><use href="#estrella"/></svg>
+  <svg class="spark" style="width:12px;height:12px;top:16%;right:12%;animation-delay:1.1s"><use href="#estrella"/></svg>
+  <svg class="spark" style="width:16px;height:16px;top:44%;left:7%;animation-delay:2.2s"><use href="#estrella"/></svg>
+  <svg class="spark" style="width:22px;height:22px;top:56%;right:8%;animation-delay:.6s"><use href="#estrella"/></svg>
+  <svg class="spark" style="width:12px;height:12px;bottom:12%;left:20%;animation-delay:1.7s"><use href="#estrella"/></svg>
+  <svg class="spark" style="width:16px;height:16px;bottom:8%;right:22%;animation-delay:2.8s"><use href="#estrella"/></svg>
+
+  <div class="reveal is-visible">
+    <div class="brand-mark-top">milar</div>
+    <div class="portada-foto"><img src="/invitacion-uma-valentina/foto-1.jpg" alt="Uma Valentina" onerror="this.parentElement.style.display='none'"></div>
+    <div class="portada-welcome">Bienvenidos a la invitación de</div>
+    <h1 class="portada-title">Uma<span>Valentina</span></h1>
+    <div class="portada-sub"><svg><use href="#estrella"/></svg>Mis quince años<svg><use href="#estrella"/></svg></div>
+    <div class="music-choice">
+      <button class="solid" id="withMusic">Ingresar con música</button>
+      <button id="withoutMusic">Sin música</button>
+    </div>
+  </div>
+</section>
+
+<audio id="bgMusic" loop>
+  <source src="/invitacion-uma-valentina/musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA 2 -->
+<div id="mainContent" style="display:none;">
+
+<!-- COUNTDOWN + FRASE -->
+<section class="reveal is-visible">
+  <div class="eyebrow">Falta poco</div>
+  <div class="section-title">15 de enero, 2027</div>
+  <div class="divider"><svg><use href="#estrella"/></svg></div>
+  <div class="countdown-grid">
+    <div class="countdown-cell"><div class="countdown-num" id="cd-dias">--</div><div class="countdown-label">Días</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-horas">--</div><div class="countdown-label">Hs</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-min">--</div><div class="countdown-label">Min</div></div>
+    <div class="countdown-cell"><div class="countdown-num" id="cd-seg">--</div><div class="countdown-label">Seg</div></div>
+  </div>
+  <div style="height:54px"></div>
+  <p class="frase">Quince años, una noche y todas las ganas de compartirla con vos. <em>Vení a brillar conmigo.</em></p>
+</section>
+
+<!-- FIESTA -->
+<section class="reveal">
+  <div class="eyebrow">La fiesta</div>
+  <div class="section-title">Todos los detalles</div>
+  <div class="divider"><svg><use href="#estrella"/></svg></div>
+  <div class="detail-cards">
+    <div class="detail-card">
+      <div class="eyebrow">Día y hora</div>
+      <div class="detail-card-title">Viernes 15 de enero</div>
+      <div class="detail-card-sub">Desde las 21:00 hs</div>
+      <button class="link-underline" data-cal>Agendar</button>
+    </div>
+    <div class="detail-card">
+      <div class="eyebrow">Lugar</div>
+      <div class="detail-card-title">Salón Pino Azul</div>
+      <div class="detail-card-sub">La Niña 1015</div>
+      <a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Pino+Azul+La+Ni%C3%B1a+1015" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="detail-card">
+      <div class="eyebrow">Dress code</div>
+      <div class="detail-card-title">Elegante sport</div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp reveal" id="confirmar">
+  <div class="eyebrow">Confirmación</div>
+  <div class="section-title">¿Vas a acompañarme?</div>
+  <p class="section-sub">Contame si vas a estar esa noche conmigo. Por favor, confirmá tu asistencia antes del <strong style="color:var(--amarillo);font-weight:500;">1 de enero</strong>.</p>
+  <a class="btn-primary" id="waBtn" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  <p class="rsvp-nota">Se abre un mensaje listo para enviar.</p>
+</section>
+
+<!-- GALERIA -->
+<section class="reveal">
+  <div class="eyebrow">Un poco de mí</div>
+  <div class="section-title">Este recorrido</div>
+  <div class="divider"><svg><use href="#estrella"/></svg></div>
+  <div class="galeria-carrusel">
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-2.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-3.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-4.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-5.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-6.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-7.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-8.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+    <div class="galeria-item"><img src="/invitacion-uma-valentina/foto-9.jpg" alt="Uma Valentina" loading="lazy" onerror="this.parentElement.remove()"></div>
+  </div>
+  <div class="galeria-hint">Deslizá para ver más · tocá una foto para agrandarla</div>
+</section>
+
+<!-- INFO -->
+<section class="reveal">
+  <div class="eyebrow">Para tener en cuenta</div>
+  <div class="section-title">Antes de venir</div>
+  <div class="divider"><svg><use href="#estrella"/></svg></div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-title">Regalos</div>
+      <div class="info-card-sub">Tu presencia esa noche ya es el mejor regalo. Si además querés tener un detalle conmigo, podés hacerlo por acá:</div>
+      <div class="alias-row"><b id="aliasTxt">uma.valentina25</b><button type="button" id="copiarAlias">Copiar</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark"><svg><use href="#estrella"/></svg>Uma Valentina · Mis 15<svg><use href="#estrella"/></svg></div>
+  <div class="footer-tag">Hecho con MILAR</div>
+</footer>
+
+</div>
+
+<div class="lightbox" id="lightbox"><button type="button" aria-label="Cerrar">&times;</button><img alt=""></div>
+
+<script>
+  // Countdown — 15/01/2027 21:00
+  const target = new Date('2027-01-15T21:00:00');
+  function tick(){
+    let diff = target - new Date(); if(diff < 0) diff = 0;
+    const d = Math.floor(diff/86400000), h = Math.floor((diff/3600000)%24), m = Math.floor((diff/60000)%60), s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-dias').textContent = d;
+    document.getElementById('cd-horas').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-seg').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Pantalla 1 → 2
+  const audio = document.getElementById('bgMusic');
+  function entrar(conMusica){
+    if(conMusica){ audio.play().catch(()=>{}); }
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    window.scrollTo({top:0, behavior:'instant'});
+    document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+  }
+  document.getElementById('withMusic').addEventListener('click', () => entrar(true));
+  document.getElementById('withoutMusic').addEventListener('click', () => entrar(false));
+
+  // Confirmar por WhatsApp
+  const params = new URLSearchParams(location.search);
+  const quien = params.get('n') ? params.get('n') : '';
+  const msg = 'Hola! Confirmo mi asistencia a los 15 de Uma Valentina (15/01/2027). ' + (quien ? 'Soy ' + quien + '.' : 'Mi nombre es: ');
+  document.getElementById('waBtn').href = 'https://wa.me/5491154244916?text=' + encodeURIComponent(msg);
+
+  // Agendar
+  document.querySelector('[data-cal]').addEventListener('click', () => {
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270115T210000','SUMMARY:Mis 15 — Uma Valentina','LOCATION:Salón Pino Azul, La Niña 1015','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    a.download = 'mis-15-uma-valentina.ics'; a.click();
+  });
+
+  // Copiar alias
+  document.getElementById('copiarAlias').addEventListener('click', (e) => {
+    const txt = document.getElementById('aliasTxt').textContent, btn = e.currentTarget;
+    const ok = () => { btn.textContent = '¡Copiado!'; setTimeout(()=>btn.textContent='Copiar', 1800); };
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(ok).catch(ok); } else { ok(); }
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.galeria-item').forEach(it => it.addEventListener('click', () => { lbImg.src = it.querySelector('img').src; lb.classList.add('open'); }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+</script>
+
+</body>
+</html>
