@@ -166,16 +166,16 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(190,185,215,.18),transpar
   <div class="eyebrow">Confirmación</div>
   <div class="section-title">¿Vas a acompañarme?</div>
   <div class="divider"><i></i></div>
-  <p class="section-sub">Confirmá tu asistencia antes del <strong style="color:var(--acc2);font-weight:500">1 de enero</strong>. Completá uno por grupo familiar.</p>
+  <p class="section-sub">Confirmá tu asistencia antes del <strong style="color:var(--acc2);font-weight:500">1 de enero</strong>. Un solo envío por grupo familiar.</p>
   <div class="fcard" id="rsvpCard">
     <form id="rsvpForm" autocomplete="off">
-      <label for="f-nombre">Nombre y apellido</label>
+      <label for="f-nombre">Tu nombre y apellido</label>
       <input type="text" id="f-nombre" required maxlength="80" placeholder="Tu nombre">
       <label>¿Asistís?</label>
       <div class="opts" id="asiste"><button type="button" data-v="Sí" class="on">¡Sí, voy!</button><button type="button" data-v="No">No puedo</button></div>
       <div id="siExtra">
-        <label for="f-cant">Nombre de quienes asisten <span style="text-transform:none;letter-spacing:0">(incluyéndote)</span></label>
-        <input type="text" id="f-cant" maxlength="200" placeholder="Ej: Ana, Juan y Sofi">
+        <label for="f-cant">Nombre de quienes asisten de tu grupo familiar <span style="text-transform:none;letter-spacing:0">(incluyéndote)</span></label>
+        <input type="text" id="f-cant" maxlength="120" placeholder="Ej: Ana, Juan y Sofi">
         <label for="f-rest">Restricción alimentaria <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
         <input type="text" id="f-rest" maxlength="120" placeholder="Vegano, celíaco, alergias…">
         <label for="f-song">Sugerí una canción <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
@@ -236,7 +236,7 @@ let asiste='Sí';
 document.querySelectorAll('#asiste button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#asiste button').forEach(x=>x.classList.remove('on'));b.classList.add('on');asiste=b.dataset.v;document.getElementById('siExtra').style.display=asiste==='Sí'?'block':'none';document.getElementById('rsvpBtn').textContent=asiste==='Sí'?'Confirmar':'Enviar respuesta';});
 document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('rsvpBtn');btn.disabled=true;
  const d={};d[E.nombre]=document.getElementById('f-nombre').value.trim();d[E.asiste]=asiste;
- if(asiste==='Sí'){d[E.cant]=document.getElementById('f-cant').value;d[E.rest]=document.getElementById('f-rest').value.trim();d[E.cancion]=document.getElementById('f-song').value.trim();}
+ if(asiste==='Sí'){d[E.cant]=document.getElementById('f-cant').value.trim();d[E.rest]=document.getElementById('f-rest').value.trim();d[E.cancion]=document.getElementById('f-song').value.trim();}
  try{await enviar(d);}catch(_){}
  document.getElementById('rsvpForm').style.display='none';document.getElementById('rsvpOk').style.display='block';
  document.getElementById('rsvpOkTxt').textContent=asiste==='Sí'?'Confirmaste tu asistencia. ¡Te espero para brillar juntos!':'Gracias por avisar. ¡Te voy a extrañar!';});
