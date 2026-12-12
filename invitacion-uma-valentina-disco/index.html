@@ -221,8 +221,9 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(190,185,215,.18),transpar
 </div>
 <div class="lightbox" id="lightbox"><button type="button" aria-label="Cerrar">&times;</button><img alt=""></div>
 <script>
-const FORM='https://docs.google.com/forms/d/e/1FAIpQLSem_EigLvm91IvF2OMe6w1v6SpIcJXxRvnk0fcK9rtcYh6aQw/formResponse', E={"nombre": "entry.679869706", "asiste": "entry.2047185445", "cant": "entry.807528295", "rest": "entry.82053421", "cancion": "entry.170985647"};
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSem_EigLvm91IvF2OMe6w1v6SpIcJXxRvnk0fcK9rtcYh6aQw/formResponse', E={"nombre": "entry.679869706", "asiste": "entry.2047185445", "cant": "entry.807528295", "rest": "entry.82053421", "cancion": "entry.170985647"}, FORM2='https://docs.google.com/forms/d/e/1FAIpQLSdoqvnDlU64A79fgxi3-XbF-tiIL7_vCnA9oteevrgwLkfwMA/formResponse', E2={"nombre": "entry.785388295", "cancion": "entry.43034507"};
 function enviar(d){return fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});}
+function enviarCancion(n,c){const d={};d[E2.nombre]=n;d[E2.cancion]=c;return fetch(FORM2,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});}
 const target=new Date('2027-01-15T21:00:00');
 function tick(){let diff=target-new Date();if(diff<0)diff=0;const d=Math.floor(diff/86400000),h=Math.floor((diff/3600000)%24),m=Math.floor((diff/60000)%60),s=Math.floor((diff/1000)%60);
  document.getElementById('cd-dias').textContent=d;document.getElementById('cd-horas').textContent=String(h).padStart(2,'0');document.getElementById('cd-min').textContent=String(m).padStart(2,'0');document.getElementById('cd-seg').textContent=String(s).padStart(2,'0');}
@@ -236,13 +237,15 @@ let asiste='Sí';
 document.querySelectorAll('#asiste button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#asiste button').forEach(x=>x.classList.remove('on'));b.classList.add('on');asiste=b.dataset.v;document.getElementById('siExtra').style.display=asiste==='Sí'?'block':'none';document.getElementById('rsvpBtn').textContent=asiste==='Sí'?'Confirmar':'Enviar respuesta';});
 document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('rsvpBtn');btn.disabled=true;
  const d={};d[E.nombre]=document.getElementById('f-nombre').value.trim();d[E.asiste]=asiste;
- if(asiste==='Sí'){d[E.cant]=document.getElementById('f-cant').value.trim();d[E.rest]=document.getElementById('f-rest').value.trim();d[E.cancion]=document.getElementById('f-song').value.trim();}
+ if(asiste==='Sí'){d[E.cant]=document.getElementById('f-cant').value.trim();d[E.rest]=document.getElementById('f-rest').value.trim();}
  try{await enviar(d);}catch(_){}
+ const cs=asiste==='Sí'?document.getElementById('f-song').value.trim():'';
+ if(cs){try{await enviarCancion(d[E.nombre],cs);}catch(_){}}
  document.getElementById('rsvpForm').style.display='none';document.getElementById('rsvpOk').style.display='block';
  document.getElementById('rsvpOkTxt').textContent=asiste==='Sí'?'Confirmaste tu asistencia. ¡Te espero para brillar juntos!':'Gracias por avisar. ¡Te voy a extrañar!';});
 // Canción
-document.getElementById('songForm').addEventListener('submit',async e=>{e.preventDefault();const d={};d[E.nombre]=document.getElementById('s-nombre').value.trim();d[E.cancion]=document.getElementById('s-song').value.trim();d[E.asiste]='(solo canción)';
- try{await enviar(d);}catch(_){}
+document.getElementById('songForm').addEventListener('submit',async e=>{e.preventDefault();const sn=document.getElementById('s-nombre').value.trim(),sc=document.getElementById('s-song').value.trim();
+ try{await enviarCancion(sn,sc);}catch(_){}
  document.getElementById('songForm').style.display='none';document.getElementById('songOk').style.display='block';});
 document.getElementById('otra').onclick=()=>{document.getElementById('s-song').value='';document.getElementById('songForm').style.display='block';document.getElementById('songOk').style.display='none';};
 const msg='Hola! Confirmo mi asistencia a los 15 de Uma Valentina (15/01/2027). Mi nombre es: ';
