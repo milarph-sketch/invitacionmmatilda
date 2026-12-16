@@ -174,7 +174,7 @@ body{background:linear-gradient(180deg,#FDEFF2 0%,#FFF8F6 48%,#FCEBEF 100%) fixe
   <div class="divider"><i></i></div>
   <div class="detail-cards">
     <div class="detail-card"><div class="eyebrow">Día y hora</div><div class="detail-card-title">Sábado 13 de febrero</div><div class="detail-card-sub">Desde las 21:00 hs</div><button class="link-underline" data-cal>Agendar</button></div>
-    <div class="detail-card"><div class="eyebrow">Lugar</div><div class="detail-card-title">Salón Margaby</div><div class="detail-card-sub">Combate de San Lorenzo 1210 · [completar localidad]</div><a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Margaby+Combate+de+San+Lorenzo+1210" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="detail-card"><div class="eyebrow">Lugar</div><div class="detail-card-title">Salón Margaby</div><div class="detail-card-sub">Combate de San Lorenzo 1210 · Grand Bourg</div><a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Margaby+Combate+de+San+Lorenzo+1210+Grand+Bourg" target="_blank" rel="noopener">Cómo llegar</a></div>
     <div class="detail-card"><div class="eyebrow">Dress code</div><div class="detail-card-title">Elegante de noche</div><div class="detail-card-sub">Paletas oscuras</div></div>
   </div>
 </section>
@@ -257,7 +257,7 @@ document.getElementById('songForm').addEventListener('submit',async e=>{e.preven
  try{await enviarCancion(sn,sc);}catch(_){}
  document.getElementById('songForm').style.display='none';document.getElementById('songOk').style.display='block';});
 document.getElementById('otra').onclick=()=>{document.getElementById('s-song').value='';document.getElementById('songForm').style.display='block';document.getElementById('songOk').style.display='none';};
-document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270213T210000','DTEND:20270214T040000','SUMMARY:Mis 15 — Day','LOCATION:Salón Margaby, Combate de San Lorenzo 1210','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-day.ics';a.click();};
+document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270213T210000','DTEND:20270214T040000','SUMMARY:Mis 15 — Day','LOCATION:Salón Margaby, Combate de San Lorenzo 1210, Grand Bourg','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-day.ics';a.click();};
 document.getElementById('copiarAlias').onclick=e=>{const t=document.getElementById('aliasTxt').textContent,b=e.currentTarget,ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok).catch(ok)}else ok();};
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.galeria-item').forEach(it=>it.onclick=()=>{lbImg.src=it.querySelector('img').src;lb.classList.add('open')});
