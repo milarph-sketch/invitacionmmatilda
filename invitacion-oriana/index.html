@@ -200,7 +200,7 @@ body{background:linear-gradient(180deg,#F1E8FB 0%,#FBF7FF 48%,#EFE4FA 100%) fixe
       <button class="btn-primary" type="submit" id="rsvpBtn">Confirmar</button>
       <div class="fmsg" id="rsvpMsg"></div>
     </form>
-    <div class="gracias" id="rsvpOk"><div class="t">¡Gracias!</div><p id="rsvpOkTxt">Tu respuesta llegó.</p></div>
+    <div class="gracias" id="rsvpOk"><div class="t">¡Gracias!</div><p id="rsvpOkTxt">Tu respuesta llegó.</p><p style="margin:14px 0 10px;font-size:13px;color:var(--muted)">Para terminar, avisá por WhatsApp que completaste el formulario:</p><a class="btn-wa" id="waOk" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a></div>
   </div>
   <p class="song-note">¿Preferís avisar por WhatsApp? <a class="link-underline" style="margin:0" id="waBtn" href="#" target="_blank" rel="noopener">Escribime</a></p>
 </section>
@@ -251,7 +251,7 @@ document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preven
  try{await enviar(d);}catch(_){}
  const cs=asiste==='Sí'?document.getElementById('f-song').value.trim():'';
  if(cs){try{await enviarCancion(d[E.nombre],cs);}catch(_){}}
- document.getElementById('rsvpForm').style.display='none';document.getElementById('rsvpOk').style.display='block';
+ document.getElementById('waOk').href='https://wa.me/5491123255739?text='+encodeURIComponent('Hola! Completamos el formulario de la invitación de Oriana. Mi nombre es '+d[E.nombre]+(asiste==='Sí'?' y asistimos.':' y no podemos asistir.'));document.getElementById('rsvpForm').style.display='none';document.getElementById('rsvpOk').style.display='block';
  document.getElementById('rsvpOkTxt').textContent=asiste==='Sí'?'Confirmaste tu asistencia. ¡Te espero para brillar juntos!':'Gracias por avisar. ¡Te voy a extrañar!';});
 // Canción
 document.getElementById('songForm').addEventListener('submit',async e=>{e.preventDefault();const sn=document.getElementById('s-nombre').value.trim(),sc=document.getElementById('s-song').value.trim();
