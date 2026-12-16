@@ -174,7 +174,7 @@ body{background:linear-gradient(180deg,#F1E8FB 0%,#FBF7FF 48%,#EFE4FA 100%) fixe
   <div class="divider"><i></i></div>
   <div class="detail-cards">
     <div class="detail-card"><div class="eyebrow">Día y hora</div><div class="detail-card-title">Sábado 20 de febrero</div><div class="detail-card-sub">Desde las 21:00 hs</div><button class="link-underline" data-cal>Agendar</button></div>
-    <div class="detail-card"><div class="eyebrow">Lugar</div><div class="detail-card-title">Salón de eventos Le Sensuá</div><div class="detail-card-sub">Juan Gregorio Lemos 733 · [completar localidad]</div><a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Le+Sensu%C3%A1+Juan+Gregorio+Lemos+733" target="_blank" rel="noopener">Cómo llegar</a></div>
+    <div class="detail-card"><div class="eyebrow">Lugar</div><div class="detail-card-title">Salón de eventos Le Sensuá</div><div class="detail-card-sub">Juan Gregorio Lemos 733 · Villa de Mayo</div><a class="link-underline" href="https://www.google.com/maps/search/?api=1&query=Le+Sensu%C3%A1+Juan+Gregorio+Lemos+733+Villa+de+Mayo" target="_blank" rel="noopener">Cómo llegar</a></div>
     <div class="detail-card"><div class="eyebrow">Dress code</div><div class="detail-card-title">Elegante sport</div></div>
   </div>
 </section>
@@ -260,7 +260,7 @@ document.getElementById('songForm').addEventListener('submit',async e=>{e.preven
 document.getElementById('otra').onclick=()=>{document.getElementById('s-song').value='';document.getElementById('songForm').style.display='block';document.getElementById('songOk').style.display='none';};
 const msg='Hola! Confirmo mi asistencia a los 15 de Oriana (20/02/2027). Mi nombre es: ';
 document.getElementById('waBtn').href='https://wa.me/5491123255739?text='+encodeURIComponent(msg);
-document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270220T210000','DTEND:20270221T040000','SUMMARY:Mis 15 — Oriana','LOCATION:Le Sensuá, Juan Gregorio Lemos 733','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-oriana.ics';a.click();};
+document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270220T210000','DTEND:20270221T040000','SUMMARY:Mis 15 — Oriana','LOCATION:Le Sensuá, Juan Gregorio Lemos 733, Villa de Mayo','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-oriana.ics';a.click();};
 document.getElementById('copiarAlias').onclick=e=>{const t=document.getElementById('aliasTxt').textContent,b=e.currentTarget,ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok).catch(ok)}else ok();};
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
 document.querySelectorAll('.galeria-item').forEach(it=>it.onclick=()=>{lbImg.src=it.querySelector('img').src;lb.classList.add('open')});
