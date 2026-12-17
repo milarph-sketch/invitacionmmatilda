@@ -182,7 +182,7 @@ body{background:linear-gradient(180deg,#FDEFF2 0%,#FFF8F6 48%,#FCEBEF 100%) fixe
   <div class="eyebrow">Confirmación</div>
   <div class="section-title">¿Vas a acompañarme?</div>
   <div class="divider"><i></i></div>
-  <p class="section-sub">Confirmá tu asistencia antes del <strong style="color:var(--acc2);font-weight:500">[completar fecha]</strong>. Un solo envío por grupo familiar.</p>
+  <p class="section-sub">Confirmá tu asistencia antes del <strong style="color:var(--acc2);font-weight:500">2 de enero</strong>. Un solo envío por grupo familiar.</p>
   <div class="fcard" id="rsvpCard">
     <form id="rsvpForm" autocomplete="off">
       <label for="f-nombre">Tu nombre y apellido</label>
@@ -202,6 +202,7 @@ body{background:linear-gradient(180deg,#FDEFF2 0%,#FFF8F6 48%,#FCEBEF 100%) fixe
     </form>
     <div class="gracias" id="rsvpOk"><div class="t">¡Gracias!</div><p id="rsvpOkTxt">Tu respuesta llegó.</p></div>
   </div>
+  <p class="song-note">¿Preferís avisar por WhatsApp? <a class="link-underline" style="margin:0" id="waBtn" href="#" target="_blank" rel="noopener">Escribime</a></p>
 </section>
 <section class="reveal">
   <div class="eyebrow">Para bailar</div>
@@ -224,7 +225,7 @@ body{background:linear-gradient(180deg,#FDEFF2 0%,#FFF8F6 48%,#FCEBEF 100%) fixe
   <div class="eyebrow">Para tener en cuenta</div>
   <div class="section-title">Antes de venir</div>
   <div class="divider"><i></i></div>
-  <div class="info-grid"><div class="info-card"><div class="info-card-title">Regalos</div><div class="info-card-sub">Tu presencia esa noche ya es el mejor regalo. Si además querés tener un detalle conmigo, podés hacerlo por acá:</div><div class="alias-row"><b id="aliasTxt">completar.alias</b><button type="button" id="copiarAlias">Copiar</button></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="info-card-title">Regalos</div><div class="info-card-sub">Tu presencia esa noche ya es el mejor regalo. Si además querés tener un detalle conmigo, podés hacerlo por acá:</div><div class="alias-row"><b id="aliasTxt">daiana.aylin2</b><button type="button" id="copiarAlias">Copiar</button></div></div></div>
 </section>
 <footer><div class="footer-mark">Day · Mis 15</div><div class="footer-tag">Hecho con MILAR</div></footer>
 </div>
@@ -257,6 +258,8 @@ document.getElementById('songForm').addEventListener('submit',async e=>{e.preven
  try{await enviarCancion(sn,sc);}catch(_){}
  document.getElementById('songForm').style.display='none';document.getElementById('songOk').style.display='block';});
 document.getElementById('otra').onclick=()=>{document.getElementById('s-song').value='';document.getElementById('songForm').style.display='block';document.getElementById('songOk').style.display='none';};
+const msg='Hola! Confirmo mi asistencia a los 15 de Day (13/02/2027). Mi nombre es: ';
+document.getElementById('waBtn').href='https://wa.me/5491156539341?text='+encodeURIComponent(msg);
 document.querySelector('[data-cal]').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270213T210000','DTEND:20270214T040000','SUMMARY:Mis 15 — Day','LOCATION:Salón Margaby, Combate de San Lorenzo 1210, Grand Bourg','END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mis-15-day.ics';a.click();};
 document.getElementById('copiarAlias').onclick=e=>{const t=document.getElementById('aliasTxt').textContent,b=e.currentTarget,ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok).catch(ok)}else ok();};
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
