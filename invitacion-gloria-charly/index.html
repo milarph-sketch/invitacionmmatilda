@@ -232,7 +232,7 @@
     <div class="fecha">
       <div class="dsem">Domingo</div>
       <div class="trio"><span>Abril</span><b>4</b><span>2027</span></div>
-      <div class="hora"><span>12:30</span><small>HS</small></div>
+      <div class="hora"><span>12:15</span><small>HS</small></div>
     </div>
     <div class="contador">
       <div class="celda"><div class="celda-num" id="cd-dias">--</div><div class="celda-label">Días</div></div>
@@ -267,7 +267,7 @@
       <div class="eyebrow">Cuándo y dónde</div>
       <div class="dato" style="margin-top:20px;">
         <div class="t">Domingo 4 de abril de 2027</div>
-        <div class="s">12:30 h</div>
+        <div class="s">12:15 h</div>
         <button class="enlace" data-cal type="button">Agendar</button>
       </div>
       <svg class="vid" viewBox="-130 -14 260 28"><use href="#vid" x="-130" y="-14" width="260" height="28"/></svg>
@@ -383,7 +383,7 @@
 
 <script>
   // Cuenta regresiva
-  const target = new Date('2027-04-04T12:30:00');
+  const target = new Date('2027-04-04T12:15:00');
   function tick(){
     let diff = target - new Date(); if(diff < 0) diff = 0;
     document.getElementById('cd-dias').textContent = Math.floor(diff/86400000);
@@ -504,7 +504,7 @@
   // Agendar (.ics)
   const calBtn = document.querySelector('[data-cal]');
   calBtn.addEventListener('click', () => {
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270404T123000','DTEND:20270404T190000','SUMMARY:Casamiento de Gloria y Charly','LOCATION:El Moli Eventos, Marco Polo 5284, Villa Bosch','END:VEVENT','END:VCALENDAR'].join('\n');
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270404T121500','DTEND:20270404T190000','SUMMARY:Casamiento de Gloria y Charly','LOCATION:El Moli Eventos, Marco Polo 5284, Villa Bosch','END:VEVENT','END:VCALENDAR'].join('\n');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
     link.download = 'casamiento-gloria-charly.ics'; link.click();
