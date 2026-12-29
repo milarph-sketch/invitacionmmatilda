@@ -57,9 +57,9 @@
   .borde-pantalla::after{ content:''; position:absolute; inset:5px; border:1px solid rgba(201,162,77,.45); }
   .portada .marco{ width:min(80vw,350px); min-height:min(70svh,580px); display:flex; align-items:center; justify-content:center; padding:44px 22px; }
   .portada .deco{ --w:270px; }
-  .mono{ position:relative; width:78px; height:78px; margin:0 auto 22px; border-radius:50%; border:1px solid var(--oro); display:flex; align-items:center; justify-content:center; gap:5px; color:var(--terracota); font-size:27px; line-height:1; }
+  .mono{ position:relative; width:108px; height:108px; margin:0 auto 22px; border-radius:50%; border:1px solid var(--oro); display:flex; align-items:center; justify-content:center; gap:6px; color:var(--terracota); font-size:38px; line-height:1; }
   .mono::before{ content:''; position:absolute; inset:4px; border-radius:50%; border:1px solid rgba(201,162,77,.5); }
-  .mono i{ font-style:normal; font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--oro-oscuro); }
+  .mono i{ font-style:normal; font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--oro-oscuro); }
   .portada h1{ font-family:'Cormorant Garamond',serif; font-weight:500; text-transform:uppercase; color:var(--texto); text-align:center; line-height:1.15; }
   .portada h1 .g{ display:block; font-size:clamp(26px,7.6vw,33px); letter-spacing:.2em; padding-left:.2em; }
   .portada h1 .p{ display:block; font-size:clamp(14px,4vw,17px); letter-spacing:.22em; margin-top:12px; line-height:1.6; font-weight:500; }
@@ -78,8 +78,8 @@
   .abierto .deco{ --w:230px; }
   .abierto .cont{ position:relative; z-index:3; text-align:center; max-width:360px; margin:0 auto; }
   .nombres{ font-size:clamp(60px,18vw,76px); line-height:.95; background:linear-gradient(115deg,#B38E45 10%,#DDBB70 50%,#B08A3C 90%); -webkit-background-clip:text; background-clip:text; color:transparent; padding:6px 0; }
-  .nombres .y{ display:block; font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--oro-oscuro); -webkit-text-fill-color:var(--oro-oscuro); margin:0; }
-  .fecha .dsem{ text-transform:uppercase; letter-spacing:.34em; font-size:11px; font-weight:500; color:var(--texto-suave); padding-left:.34em; }
+  .nombres .y{ display:block; font-family:'Cormorant Garamond',serif; font-size:38px; font-weight:600; line-height:1.1; color:var(--oro-oscuro); -webkit-text-fill-color:var(--oro-oscuro); margin:0; }
+  .fecha .dsem{ text-transform:uppercase; letter-spacing:.34em; font-size:11px; font-weight:600; color:var(--terracota); padding-left:.34em; }
   .trio{ display:flex; align-items:center; justify-content:center; margin:12px 0 10px; }
   .trio span{ flex:1; font-family:'Cormorant Garamond',serif; text-transform:uppercase; letter-spacing:.24em; font-size:17px; font-weight:600; color:var(--texto); }
   .trio b{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:72px; line-height:.9; color:var(--terracota); padding:0 18px; border-left:1px solid var(--oro); border-right:1px solid var(--oro); }
@@ -287,13 +287,12 @@
     <svg class="deco tl" viewBox="-30 -40 330 300"><use href="#cluster" x="-30" y="-40" width="330" height="300"/></svg><svg class="deco br" viewBox="-30 -40 330 300"><use href="#cluster" x="-30" y="-40" width="330" height="300"/></svg><svg class="brillo" style="right:-8px;top:0px" viewBox="-100 -80 220 140"><use href="#brillo1" x="-100" y="-80" width="220" height="140"/></svg>
     <div class="cont ">
       <div class="titulo">Asistencia</div>
-      <p class="texto-caja">Por favor, confirmá tu asistencia antes del <strong>4 de marzo.</strong></p>
+      <p class="texto-caja">Por favor, confirmá tu asistencia antes del <strong>5 de marzo.</strong></p>
       <p class="aviso">Si llegado ese día no hemos recibido tu confirmación, entenderemos que no podrás acompañarnos en esta ocasión y, lamentablemente, tendremos que dejar ese lugar disponible. ¡Gracias de corazón por tu comprensión!</p>
       <svg class="vid" viewBox="-130 -14 260 28"><use href="#vid" x="-130" y="-14" width="260" height="28"/></svg>
       <div class="titulo">Código de vestimenta</div>
-      <p class="texto-caja"><strong>Elegante de día.</strong><br>Colores reservados para la pareja y la hija. Paleta de colores beige, blanco y rosa.</p>
+      <p class="texto-caja"><strong>Elegante de día.</strong><br>Colores reservados para la pareja y la hija: blanco y rosa.</p>
       <div class="paleta">
-        <div><span style="background:#DCC3A2"></span>Beige</div>
         <div><span style="background:#FFFFFF"></span>Blanco</div>
         <div><span style="background:#EBB7A8"></span>Rosa</div>
       </div>
@@ -328,11 +327,10 @@
     <div class="cont ">
       <div class="titulo">Regalo</div>
       <p class="regalo-frase">Tu presencia es el mejor regalo.</p>
-      <p class="regalo-sub">Si de todas formas querés tener un detalle con nosotros, te dejamos nuestros datos bancarios.</p>
+      <p class="regalo-sub">Si de todas formas querés tener un detalle con nosotros, te dejamos nuestro alias.</p>
       <div class="datos">
-        <div class="fila-d"><div><div class="k">Titular</div><div class="v pend">A completar</div></div></div>
-        <div class="fila-d"><div><div class="k">CBU</div><div class="v pend">A completar</div></div></div>
         <div class="fila-d"><div><div class="k">Alias</div><div class="v pend">A completar</div></div></div>
+        <div class="fila-d"><div><div class="k">Titular</div><div class="v pend">A completar</div></div></div>
       </div>
     </div>
   </div>
